@@ -43,7 +43,7 @@ jobs:
           tar -xf dart-sass-1.99.0-linux-x64.tar.gz
           echo "$PWD/dart-sass" >> "$GITHUB_PATH"
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6  # v6.0.3+ supports SHA-256 repositories
         with:
           submodules: recursive
           fetch-depth: 0
