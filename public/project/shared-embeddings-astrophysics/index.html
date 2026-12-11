@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-us" data-bs-theme="dark">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+  />
+  
+  
+  
+
+  <title>SEA: Shared Embeddings for Astrophysics - Prakhar Maurya</title>
+
+  <meta name="description" content="In progress - learning a common embedding space across galaxy images, text, and spectra using contrastive learning." />
+  <meta name="author" content="`Prakhar Maurya`" />
+  <link rel="canonical" href="//localhost:1313/project/shared-embeddings-astrophysics/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="SEA: Shared Embeddings for Astrophysics - Prakhar Maurya" />
+  <meta property="og:description" content="In progress - learning a common embedding space across galaxy images, text, and spectra using contrastive learning." />
+  <meta property="og:url" content="//localhost:1313/project/shared-embeddings-astrophysics/" />
+  <meta property="og:image" content="//localhost:1313/profile.jpg" />
+  <meta property="og:site_name" content="Prakhar Maurya" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SEA: Shared Embeddings for Astrophysics - Prakhar Maurya" />
+  <meta name="twitter:description" content="In progress - learning a common embedding space across galaxy images, text, and spectra using contrastive learning." />
+  <meta name="twitter:image" content="//localhost:1313/profile.jpg" />
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+  />
+  <link rel="stylesheet" href="/css/khata.css" />
+
+  <script src="/js/khata.js"></script>
+
+  
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-70SVEW2623"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-70SVEW2623');
+        }
+      </script>
+</head>
+
+  <body class="mx-auto text-white d-flex flex-column p-2">
+    
+      <nav aria-label="Primary navigation">
+  <a class="me-2 fs-4" href="//localhost:1313/">
+    <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+    <span class="visually-hidden">Home</span>
+  </a>
+  <a class="mx-2 fs-4" href="/menu">
+    <i class="bi bi-list" aria-hidden="true"></i>
+    <span class="visually-hidden">Menu</span>
+  </a>
+  <a class="ms-2 fs-4" href="/search">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <span class="visually-hidden">Search</span>
+  </a>
+</nav>
+
+      <main class="flex-grow-1 d-flex flex-column">
+        
+
+<article>
+
+  <h1 class="my-4">SEA: Shared Embeddings for Astrophysics</h1>
+  <div class="metadata-panel p-2 mb-3 rounded border">
+    
+
+    <div class="metadata-value mb-1">
+  <small>Last updated: <time>2026-09-26</time></small>
+</div>
+    
+    <div class="metadata-value mb-1">
+  <small>Reading Time: 
+1 min
+</small>
+</div>
+
+    
+    <div class="metadata-value mb-1">
+  <small>Section:
+  <a    
+    href="/project"
+    title="Section"
+  >Research Projects</a></small>
+</div>
+
+    
+    
+
+
+
+
+<div class="metadata-value mb-1">
+  <small>Tags:
+  
+  <a
+    class="px-1 mx-1 rounded border border-secondary bg-taxa"
+    href="/tags/deep-learning"
+    title="tags: deep-learning"
+  >deep-learning</a>
+  
+  <a
+    class="px-1 mx-1 rounded border border-secondary bg-taxa"
+    href="/tags/astronomy"
+    title="tags: astronomy"
+  >astronomy</a>
+  
+  <a
+    class="px-1 mx-1 rounded border border-secondary bg-taxa"
+    href="/tags/contrastive-representation-learning"
+    title="tags: contrastive-representation-learning"
+  >contrastive-representation-learning</a>
+  </small>
+</div>
+
+
+
+    
+<div class="metadata-value mb-1">Description: <em>In progress - learning a common embedding space across galaxy images, text, and spectra using contrastive learning.</em></div>
+
+
+  </div>
+  
+  
+
+  
+  
+  
+  
+  <p>This is an ongoing project at NCRA-TIFR, supervised by
+<a href="https://www.ncra.tifr.res.in/~yogesh/">Dr. Yogesh Wadadekar</a> in collaboration with
+<a href="https://github.com/SciMathist/">Saptadip Saha</a>, focused on learning shared
+embeddings across different astronomical data modalities.</p>
+<p>Galaxies are studied through many different modalities - images, spectra, and
+morphological descriptions - but these are usually analyzed in isolation. Learning a
+shared representation across them would make it possible to connect and reason about
+the same galaxy&rsquo;s information jointly, and to retrieve or compare galaxies across
+modalities.</p>
+<p>Traditionally, different modalities have been studied using separate models, making it
+difficult to combine information across them. Thus, learning a shared embedding space
+would be valuable, and contrastive representation learning offers a way to do so,
+aligning different modalities of the same object directly from data.</p>
+<p>The goal is to build <strong><code>SEA (Shared Embeddings for Astrophysics)</code></strong>, a model that learns a
+common embedding space across galaxy images, their morphological text descriptions,
+and spectral data using <code>contrastive representation learning</code>.</p>
+
+
+
+<figure id="figure-1" class="mt-4 pt-2">
+  <img class="mw-100 rounded zoomable" src="/sea/diagram_1.svg" alt="SEA pipeline: galaxy images, morphological text, and spectra encoded into a shared embedding space" role="button" onclick="openLightbox(this)" style="width: 90%; margin: 0 auto; display: block;" />
+  
+  <figcaption class="mt-2">
+    Figure 1: <em>SEA pipeline - images, text, and spectra encoded into a shared embedding space.</em>
+    
+  </figcaption>
+  
+</figure>
+<p><strong>Status:</strong> in progress - full write-up, code, and model weights to follow once results are public.</p>
+
+</article>
+
+
+      </main>
+    
+    <div class="footer">
+      
+<div class="mb-4 d-flex flex-row justify-content-around">
+    <div class="mr-4">
+    <a
+      href="//localhost:1313/project/rope-radio-optical-predictive-embeddings/"
+      data-toggle="tooltip"
+      data-placement="top"
+      title="ROPE: Radio Optical Predictive Embeddings"
+      ><i class="bi bi-chevron-left" style="font-size: 2em;"></i
+    ></a>
+  </div>
+  <div class="ms-4">
+    <i
+      class="text-secondary fas fa-chevron-right"
+      style="font-size: 2em;"
+    ></i>
+  </div>
+
+
+</div>
+
+<footer
+  class="border-top border-light py-2 d-flex flex-row flex-wrap justify-content-between"
+>
+  <div class="copyright">
+    <small>2026. Prakhar Maurya. Last updated: 2026-12-11</small>
+  </div>
+  <div>
+    <small>
+      powered by
+      <a href="https://gohugo.io/"> hugo </a>
+    </small>
+  </div>
+</footer>
+
+    </div>
+
+    <div id="lightbox-overlay" class="lightbox-overlay" onclick="closeLightbox()">
+      <img id="lightbox-image" src="" alt="" />
+    </div>
+    <style>
+      .lightbox-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 1050;
+        justify-content: center;
+        align-items: center;
+        cursor: zoom-out;
+      }
+      .lightbox-overlay.active {
+        display: flex;
+      }
+      .lightbox-overlay img {
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: 0.5rem;
+        box-shadow: 0 0 2rem rgba(0, 0, 0, 0.6);
+      }
+      .zoomable {
+        cursor: zoom-in;
+      }
+    </style>
+    <script>
+      function openLightbox(imgEl) {
+        const overlayImg = document.getElementById("lightbox-image");
+        overlayImg.src = imgEl.src;
+        overlayImg.alt = imgEl.alt;
+        document.getElementById("lightbox-overlay").classList.add("active");
+      }
+      function closeLightbox() {
+        document.getElementById("lightbox-overlay").classList.remove("active");
+      }
+    </script>
+  </body>
+</html>

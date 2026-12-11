@@ -1,0 +1,15 @@
+{{ $count := .Page.Scratch.Get "figure_count" | default 1 }}
+{{ .Page.Scratch.Set "figure_count" (add $count 1) }}
+
+<figure id="figure- {{- $count -}}" class="mt-4 pt-2">
+  <img class="mw-100 rounded zoomable" src="{{ .Get `src` }}" alt="{{ .Get `alt` }}" role="button" onclick="openLightbox(this)" {{ with .Get "width" }}style="width: {{ . }}; margin: 0 auto; display: block;"{{ end }} />
+  {{ if .Get "caption" }}
+  <figcaption class="mt-2">
+    Figure {{ $count }}: <em>{{ .Get `caption` }}</em>
+    {{ with .Get "credit" }}
+    <br />
+    <small class="text-secondary">Credit: {{ . }}</small>
+    {{ end }}
+  </figcaption>
+  {{ end }}
+</figure>

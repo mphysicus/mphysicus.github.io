@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-us" data-bs-theme="dark">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+  />
+  
+  
+  
+
+  <title>DeepAR: Atmospheric River Segmentation - Prakhar Maurya</title>
+
+  <meta name="description" content="In progress - adapting SAM-2 to segment atmospheric rivers and study them in climate model data." />
+  <meta name="author" content="`Prakhar Maurya`" />
+  <link rel="canonical" href="//localhost:1313/project/deepar-atmospheric-rivers/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="DeepAR: Atmospheric River Segmentation - Prakhar Maurya" />
+  <meta property="og:description" content="In progress - adapting SAM-2 to segment atmospheric rivers and study them in climate model data." />
+  <meta property="og:url" content="//localhost:1313/project/deepar-atmospheric-rivers/" />
+  <meta property="og:image" content="//localhost:1313/profile.jpg" />
+  <meta property="og:site_name" content="Prakhar Maurya" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="DeepAR: Atmospheric River Segmentation - Prakhar Maurya" />
+  <meta name="twitter:description" content="In progress - adapting SAM-2 to segment atmospheric rivers and study them in climate model data." />
+  <meta name="twitter:image" content="//localhost:1313/profile.jpg" />
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+  />
+  <link rel="stylesheet" href="/css/khata.css" />
+
+  <script src="/js/khata.js"></script>
+
+  
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-70SVEW2623"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-70SVEW2623');
+        }
+      </script>
+</head>
+
+  <body class="mx-auto text-white d-flex flex-column p-2">
+    
+      <nav aria-label="Primary navigation">
+  <a class="me-2 fs-4" href="//localhost:1313/">
+    <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+    <span class="visually-hidden">Home</span>
+  </a>
+  <a class="mx-2 fs-4" href="/menu">
+    <i class="bi bi-list" aria-hidden="true"></i>
+    <span class="visually-hidden">Menu</span>
+  </a>
+  <a class="ms-2 fs-4" href="/search">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <span class="visually-hidden">Search</span>
+  </a>
+</nav>
+
+      <main class="flex-grow-1 d-flex flex-column">
+        
+
+<article>
+
+  <h1 class="my-4">DeepAR: Atmospheric River Segmentation</h1>
+  <div class="metadata-panel p-2 mb-3 rounded border">
+    
+
+    <div class="metadata-value mb-1">
+  <small>Last updated: <time>2026-09-26</time></small>
+</div>
+    
+    <div class="metadata-value mb-1">
+  <small>Reading Time: 
+1 min
+</small>
+</div>
+
+    
+    <div class="metadata-value mb-1">
+  <small>Section:
+  <a    
+    href="/project"
+    title="Section"
+  >Research Projects</a></small>
+</div>
+
+    
+    
+
+
+
+
+<div class="metadata-value mb-1">
+  <small>Tags:
+  
+  <a
+    class="px-1 mx-1 rounded border border-secondary bg-taxa"
+    href="/tags/deep-learning"
+    title="tags: deep-learning"
+  >deep-learning</a>
+  
+  <a
+    class="px-1 mx-1 rounded border border-secondary bg-taxa"
+    href="/tags/climate-science"
+    title="tags: climate-science"
+  >climate-science</a>
+  
+  <a
+    class="px-1 mx-1 rounded border border-secondary bg-taxa"
+    href="/tags/computer-vision"
+    title="tags: computer-vision"
+  >computer-vision</a>
+  
+  <a
+    class="px-1 mx-1 rounded border border-secondary bg-taxa"
+    href="/tags/test-time-training"
+    title="tags: test-time-training"
+  >test-time-training</a>
+  </small>
+</div>
+
+
+
+    
+<div class="metadata-value mb-1">Description: <em>In progress - adapting SAM-2 to segment atmospheric rivers and study them in climate model data.</em></div>
+
+
+  </div>
+  
+  
+
+  
+  
+  
+  
+  <p>This is a semester project supervised by <a href="https://machineclimate.in/people/bedartha-goswami.html">Dr. Bedartha Goswami</a>
+(Department of Data Science, IISER Pune), focused on deep learning-based segmentation
+of atmospheric rivers (ARs).</p>
+<p>Atmospheric rivers are narrow corridors of concentrated water vapor transport in
+the atmosphere, and a major driver of extreme precipitation and flooding. Accurately
+detecting and segmenting them matters for flood forecasting, water management, and
+understanding how they may change under climate change.</p>
+<p>Traditional tools like TempestExtremes detect ARs using hand-crafted, threshold-based
+rules, which can be rigid and generalize poorly
+across climates and resolutions. Deep learning-based segmentation instead learns AR shapes directly from data, adapting
+more flexibly across climates and resolutions.</p>
+<p>The goal is to build <strong><code>DeepAR</code></strong>, a deep learning-based AR segmentation model built on the
+Segment Anything Model 2 (SAM-2) with custom architectural changes and LoRA
+fine-tuning, and apply it to the CMIP6 dataset for statistical climate analysis. I&rsquo;m
+also exploring test-time training (TTT) to help the model generalize across datasets.</p>
+<div class="figure-row d-flex flex-row flex-wrap justify-content-center">
+  
+
+
+
+<figure id="figure-1" class="mt-4 pt-2">
+  <img class="mw-100 rounded zoomable" src="/deep_ar/pikart_ar_mask.png" alt="Ground truth atmospheric river mask from the PIKART dataset" role="button" onclick="openLightbox(this)"  />
+  
+  <figcaption class="mt-2">
+    Figure 1: <em>Ground truth AR mask (PIKART dataset).</em>
+    
+  </figcaption>
+  
+</figure>
+
+
+
+<figure id="figure-2" class="mt-4 pt-2">
+  <img class="mw-100 rounded zoomable" src="/deep_ar/era5_prediction_prob.png" alt="DeepAR predicted atmospheric river probability on the same date" role="button" onclick="openLightbox(this)"  />
+  
+  <figcaption class="mt-2">
+    Figure 2: <em>DeepAR&#39;s predicted AR probability for the same date.</em>
+    
+  </figcaption>
+  
+</figure>
+
+</div>
+<style>
+.figure-row { gap: 1rem; }
+.figure-row > figure { flex: 1 1 300px; max-width: calc(50% - 0.5rem); margin: 0; }
+</style>
+
+
+
+
+<figure id="figure-3" class="mt-4 pt-2">
+  <img class="mw-100 rounded zoomable" src="/deep_ar/cmip6_prediction_prob.png" alt="DeepAR predicted atmospheric river probability on CMIP6 data" role="button" onclick="openLightbox(this)" style="width: 70%; margin: 0 auto; display: block;" />
+  
+  <figcaption class="mt-2">
+    Figure 3: <em>DeepAR&#39;s predicted AR probability on CMIP6. Notice the AR masks are much noisier now - illustrating the distribution shift problem.</em>
+    
+  </figcaption>
+  
+</figure>
+<p><strong>Status:</strong> in progress — full write-up, code, and model weights to follow once results are public.</p>
+
+</article>
+
+
+      </main>
+    
+    <div class="footer">
+      
+<div class="mb-4 d-flex flex-row justify-content-around">
+    <div class="mr-4">
+    <i
+      class="text-secondary bi bi-chevron-left"
+      style="font-size: 2em;"
+    ></i>
+  </div>
+  <div class="ms-4">
+    <a
+      href="//localhost:1313/project/rope-radio-optical-predictive-embeddings/"
+      data-toggle="tooltip"
+      data-placement="top"
+      title="ROPE: Radio Optical Predictive Embeddings"
+      ><i class="bi bi-chevron-right" style="font-size: 2em;"></i
+    ></a>
+  </div>
+
+
+</div>
+
+<footer
+  class="border-top border-light py-2 d-flex flex-row flex-wrap justify-content-between"
+>
+  <div class="copyright">
+    <small>2026. Prakhar Maurya. Last updated: 2026-12-11</small>
+  </div>
+  <div>
+    <small>
+      powered by
+      <a href="https://gohugo.io/"> hugo </a>
+    </small>
+  </div>
+</footer>
+
+    </div>
+
+    <div id="lightbox-overlay" class="lightbox-overlay" onclick="closeLightbox()">
+      <img id="lightbox-image" src="" alt="" />
+    </div>
+    <style>
+      .lightbox-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 1050;
+        justify-content: center;
+        align-items: center;
+        cursor: zoom-out;
+      }
+      .lightbox-overlay.active {
+        display: flex;
+      }
+      .lightbox-overlay img {
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: 0.5rem;
+        box-shadow: 0 0 2rem rgba(0, 0, 0, 0.6);
+      }
+      .zoomable {
+        cursor: zoom-in;
+      }
+    </style>
+    <script>
+      function openLightbox(imgEl) {
+        const overlayImg = document.getElementById("lightbox-image");
+        overlayImg.src = imgEl.src;
+        overlayImg.alt = imgEl.alt;
+        document.getElementById("lightbox-overlay").classList.add("active");
+      }
+      function closeLightbox() {
+        document.getElementById("lightbox-overlay").classList.remove("active");
+      }
+    </script>
+  </body>
+</html>

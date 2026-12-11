@@ -1,0 +1,18 @@
+{{ if eq .Kind "page" }}
+<div class="mb-4 d-flex flex-row justify-content-around">
+  {{ partial "prevNext" . }}
+</div>
+{{ end }}
+<footer
+  class="border-top border-light py-2 d-flex flex-row flex-wrap justify-content-between"
+>
+  <div class="copyright">
+    <small>{{- .Site.Copyright | safeHTML -}} . Last updated: {{ time.Now.Format "2006-01-02" }}</small>
+  </div>
+  <div>
+    <small>
+      powered by
+      <a href="https://gohugo.io/"> hugo </a>
+    </small>
+  </div>
+</footer>

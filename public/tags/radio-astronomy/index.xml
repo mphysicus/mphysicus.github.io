@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Radio-Astronomy on Prakhar Maurya</title>
+		<link>//localhost:1313/tags/radio-astronomy/</link>
+		<description>Recent content in Radio-Astronomy on Prakhar Maurya</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+			<copyright>2026. Prakhar Maurya</copyright>
+		
+		
+			<lastBuildDate>Sat, 26 Sep 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="//localhost:1313/tags/radio-astronomy/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ROPE: Radio Optical Predictive Embeddings</title>
+				<link>//localhost:1313/project/rope-radio-optical-predictive-embeddings/</link>
+				<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>//localhost:1313/project/rope-radio-optical-predictive-embeddings/</guid>
+				<description>&lt;p&gt;This is my MS thesis project at NCRA-TIFR, supervised by&#xA;&lt;a href=&#34;https://www.ncra.tifr.res.in/~yogesh/&#34;&gt;Dr. Yogesh Wadadekar&lt;/a&gt; in collaboration with&#xA;&lt;a href=&#34;https://omkarbait.github.io/&#34;&gt;Omkar Bait&lt;/a&gt; (NRAO / CosmicAI), focused on aligning&#xA;optical and radio observations of galaxies in a shared embedding space.&lt;/p&gt;&#xA;&lt;p&gt;Galaxies emit radiation across a broad range of frequencies, from radio to optical,&#xA;and the physical processes behind each differ. As a result, the same galaxy can look&#xA;drastically different depending on the observing frequency, which makes cross-matching&#xA;sources across bands with traditional positional methods (e.g. nearest-neighbor&#xA;matching) difficult.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

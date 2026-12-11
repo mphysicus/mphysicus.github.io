@@ -1,0 +1,14 @@
+
+  {{ range.Site.Params.social }}
+  <div class="ms-2 me-2">
+    <a href="{{ .link }}" title="{{ .name }}">
+      {{ if .iconclass }}
+        <i class="fs-3 icon {{ .iconclass }}"></i>
+      {{ else if .icon }}
+        <span class="fs-3 icon" style="font-style: normal;">{{ .icon }}</span>
+      {{ else if .image }}
+        <img src="{{ .image }}" alt="{{ .name }}" class="icon" style="height: 2em; width: auto; vertical-align: middle; margin-top: 0.15em;">
+      {{ end }}
+    </a>
+  </div>
+{{ end }}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Test-Time-Training on Prakhar Maurya</title>
+		<link>//localhost:1313/tags/test-time-training/</link>
+		<description>Recent content in Test-Time-Training on Prakhar Maurya</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+			<copyright>2026. Prakhar Maurya</copyright>
+		
+		
+			<lastBuildDate>Sat, 26 Sep 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="//localhost:1313/tags/test-time-training/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>DeepAR: Atmospheric River Segmentation</title>
+				<link>//localhost:1313/project/deepar-atmospheric-rivers/</link>
+				<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>//localhost:1313/project/deepar-atmospheric-rivers/</guid>
+				<description>&lt;p&gt;This is a semester project supervised by &lt;a href=&#34;https://machineclimate.in/people/bedartha-goswami.html&#34;&gt;Dr. Bedartha Goswami&lt;/a&gt;&#xA;(Department of Data Science, IISER Pune), focused on deep learning-based segmentation&#xA;of atmospheric rivers (ARs).&lt;/p&gt;&#xA;&lt;p&gt;Atmospheric rivers are narrow corridors of concentrated water vapor transport in&#xA;the atmosphere, and a major driver of extreme precipitation and flooding. Accurately&#xA;detecting and segmenting them matters for flood forecasting, water management, and&#xA;understanding how they may change under climate change.&lt;/p&gt;&#xA;&lt;p&gt;Traditional tools like TempestExtremes detect ARs using hand-crafted, threshold-based&#xA;rules, which can be rigid and generalize poorly&#xA;across climates and resolutions. Deep learning-based segmentation instead learns AR shapes directly from data, adapting&#xA;more flexibly across climates and resolutions.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

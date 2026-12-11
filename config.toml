@@ -1,0 +1,58 @@
+baseURL = "/"
+title = "Prakhar Maurya"
+# theme = "khata"
+locale = "en-us"
+copyright = "2026. Prakhar Maurya"
+googleAnalytics = "G-70SVEW2623"
+pluralizelisttitles = false
+disableKinds = ["taxonomy"]
+enableGitInfo = true
+enableRobotsTXT = true
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[params]
+  dateFormat = "2006-01-02"
+  description = "Prakhar Maurya - BS-MS Physics & Data Science student at IISER Pune, working on machine learning for astronomy and astrophysics."
+
+[params.author]
+  name = "`Prakhar Maurya`"
+  profilephoto = "/profile.jpg"
+  title = "BS-MS student"
+  subtitle = "IISER Pune, India"
+  about = '''
+  Hi there 👋,
+
+  I am currently a fifth year **BS-MS (Bachelor of Science-Master of Science)** student at the **[Indian Institute of Science Education and Research (IISER) Pune](https://www.iiserpune.ac.in/)**, majoring in Physics and a minor in Data Science.
+
+  I am currently doing my MS thesis project with [Dr. Yogesh Wadadekar](https://www.ncra.tifr.res.in/~yogesh/) (Supervisor), in collaboration with [Omkar Bait](https://omkarbait.github.io/).
+
+  🔭 I am interested in applying **Deep Learning** to problems in `Astronomy and Astrophysics`.
+
+'''
+[[params.social]]
+  name = "GitHub"
+  link = "https://github.com/mphysicus"
+  iconclass= "bi bi-github"
+
+[[params.social]]
+  name = "Email"
+  link = "mailto:prakhar.maurya@students.iiserpune.ac.in"
+  iconclass= "bi bi-envelope-at-fill"
+
+[[params.social]]
+  name = "Bluesky"
+  link = "https://bsky.app/profile/mphysicus.bsky.social"
+  iconclass = "bi bi-bluesky"
+
+[[params.social]]
+  name = "Huggingface"
+  link = "https://huggingface.co/mphysicus"
+  icon = "🤗"
+
+[[params.social]]
+  name = "Sifa ID"
+  link = "https://sifa.id/p/mphysicus.bsky.social"
+  image = "/sifa-logo-dark.svg"

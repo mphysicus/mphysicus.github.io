@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Deep-Learning on Prakhar Maurya</title>
+		<link>//localhost:1313/tags/deep-learning/</link>
+		<description>Recent content in Deep-Learning on Prakhar Maurya</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+			<copyright>2026. Prakhar Maurya</copyright>
+		
+		
+			<lastBuildDate>Sat, 26 Sep 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="//localhost:1313/tags/deep-learning/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>DeepAR: Atmospheric River Segmentation</title>
+				<link>//localhost:1313/project/deepar-atmospheric-rivers/</link>
+				<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>//localhost:1313/project/deepar-atmospheric-rivers/</guid>
+				<description>&lt;p&gt;This is a semester project supervised by &lt;a href=&#34;https://machineclimate.in/people/bedartha-goswami.html&#34;&gt;Dr. Bedartha Goswami&lt;/a&gt;&#xA;(Department of Data Science, IISER Pune), focused on deep learning-based segmentation&#xA;of atmospheric rivers (ARs).&lt;/p&gt;&#xA;&lt;p&gt;Atmospheric rivers are narrow corridors of concentrated water vapor transport in&#xA;the atmosphere, and a major driver of extreme precipitation and flooding. Accurately&#xA;detecting and segmenting them matters for flood forecasting, water management, and&#xA;understanding how they may change under climate change.&lt;/p&gt;&#xA;&lt;p&gt;Traditional tools like TempestExtremes detect ARs using hand-crafted, threshold-based&#xA;rules, which can be rigid and generalize poorly&#xA;across climates and resolutions. Deep learning-based segmentation instead learns AR shapes directly from data, adapting&#xA;more flexibly across climates and resolutions.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>ROPE: Radio Optical Predictive Embeddings</title>
+				<link>//localhost:1313/project/rope-radio-optical-predictive-embeddings/</link>
+				<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>//localhost:1313/project/rope-radio-optical-predictive-embeddings/</guid>
+				<description>&lt;p&gt;This is my MS thesis project at NCRA-TIFR, supervised by&#xA;&lt;a href=&#34;https://www.ncra.tifr.res.in/~yogesh/&#34;&gt;Dr. Yogesh Wadadekar&lt;/a&gt; in collaboration with&#xA;&lt;a href=&#34;https://omkarbait.github.io/&#34;&gt;Omkar Bait&lt;/a&gt; (NRAO / CosmicAI), focused on aligning&#xA;optical and radio observations of galaxies in a shared embedding space.&lt;/p&gt;&#xA;&lt;p&gt;Galaxies emit radiation across a broad range of frequencies, from radio to optical,&#xA;and the physical processes behind each differ. As a result, the same galaxy can look&#xA;drastically different depending on the observing frequency, which makes cross-matching&#xA;sources across bands with traditional positional methods (e.g. nearest-neighbor&#xA;matching) difficult.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>SEA: Shared Embeddings for Astrophysics</title>
+				<link>//localhost:1313/project/shared-embeddings-astrophysics/</link>
+				<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>//localhost:1313/project/shared-embeddings-astrophysics/</guid>
+				<description>&lt;p&gt;This is an ongoing project at NCRA-TIFR, supervised by&#xA;&lt;a href=&#34;https://www.ncra.tifr.res.in/~yogesh/&#34;&gt;Dr. Yogesh Wadadekar&lt;/a&gt; in collaboration with&#xA;&lt;a href=&#34;https://github.com/SciMathist/&#34;&gt;Saptadip Saha&lt;/a&gt;, focused on learning shared&#xA;embeddings across different astronomical data modalities.&lt;/p&gt;&#xA;&lt;p&gt;Galaxies are studied through many different modalities - images, spectra, and&#xA;morphological descriptions - but these are usually analyzed in isolation. Learning a&#xA;shared representation across them would make it possible to connect and reason about&#xA;the same galaxy&amp;rsquo;s information jointly, and to retrieve or compare galaxies across&#xA;modalities.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

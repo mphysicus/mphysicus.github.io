@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}" data-bs-theme="dark">
+  {{ partial "head.html" . }}
+  <body class="mx-auto text-white d-flex flex-column p-2">
+    
+      {{ partial "header.html" . }}
+      <main class="flex-grow-1 d-flex flex-column">
+        {{ block "main" . }}
+        {{ end }}
+      </main>
+    
+    <div class="footer">
+      {{ partial "footer.html" . }}
+    </div>
+
+    <div id="lightbox-overlay" class="lightbox-overlay" onclick="closeLightbox()">
+      <img id="lightbox-image" src="" alt="" />
+    </div>
+    <style>
+      .lightbox-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 1050;
+        justify-content: center;
+        align-items: center;
+        cursor: zoom-out;
+      }
+      .lightbox-overlay.active {
+        display: flex;
+      }
+      .lightbox-overlay img {
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: 0.5rem;
+        box-shadow: 0 0 2rem rgba(0, 0, 0, 0.6);
+      }
+      .zoomable {
+        cursor: zoom-in;
+      }
+    </style>
+    <script>
+      function openLightbox(imgEl) {
+        const overlayImg = document.getElementById("lightbox-image");
+        overlayImg.src = imgEl.src;
+        overlayImg.alt = imgEl.alt;
+        document.getElementById("lightbox-overlay").classList.add("active");
+      }
+      function closeLightbox() {
+        document.getElementById("lightbox-overlay").classList.remove("active");
+      }
+    </script>
+  </body>
+</html>
