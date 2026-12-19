@@ -1,0 +1,59 @@
+# Experience bullets can contain links: [text](https://...) for other websites, [text](/projects/...) for pages on this site.
+# Edit the /about records here; edit its page title and introduction in site.config.ts.
+# Delete a top-level list (or set it to []) to hide that block. Empty sections stay hidden.
+# Keep every field shown in profile, experience, education, and structured service records.
+
+profile:
+  - label: Current Role
+    value: Fifth-year BS-MS student, IISER Pune
+  - label: MS Thesis
+    value: NCRA-TIFR, with Dr. Yogesh Wadadekar
+  - label: Research Interests
+    value: Deep learning for astronomy and astrophysics
+
+experience:
+  - role: Master's Thesis Project
+    organization: National Centre for Radio Astrophysics (NCRA-TIFR), Pune
+    period: Jun 2026 - Present
+    bullets:
+      - "Supervisor: [Dr. Yogesh Wadadekar](https://www.ncra.tifr.res.in/~yogesh/) (NCRA-TIFR). Collaborator: [Omkar Bait](https://omkarbait.github.io/) (NRAO / CosmicAI)."
+      - Building a deep learning based pipeline for cross-matching radio galaxies to their optical counterparts ([ROPE](/projects/rope-radio-optical-predictive-embeddings)).
+  - role: Research Intern
+    organization: National Centre for Radio Astrophysics (NCRA-TIFR), Pune
+    period: May 2025 - Present
+    bullets:
+      - "Supervisor: [Dr. Yogesh Wadadekar](https://www.ncra.tifr.res.in/~yogesh/) (NCRA-TIFR)."
+      - Working on [SEA (Shared Embeddings for Astrophysics)](/projects/shared-embeddings-astrophysics) to learn a common embedding space across galaxy images, their morphological text descriptions, and spectral data using contrastive representation learning.
+  - role: Semester Project
+    organization: Department of Data Science, IISER Pune
+    period: Jan - Apr 2025, Aug 2025 - Jul 2026
+    bullets:
+      - "Supervisor: [Dr. Bedartha Goswami](https://machineclimate.in/people/bedartha-goswami.html) (Department of Data Science, IISER Pune)."
+      - Developed [DeepAR](/projects/deepar-atmospheric-rivers) for atmospheric river segmentation, using the Segment Anything Model 2 (SAM-2) as the base architecture with custom architectural changes and LoRA fine-tuning.
+      - Using DeepAR to detect atmospheric rivers in the CMIP6 dataset for statistical climate analysis.
+
+education:
+  - degree: BS-MS (Major in Physics, Minor in Data Science)
+    institution: Indian Institute of Science Education and Research (IISER) Pune
+    year: 2022 - 2027 (expected)
+
+service: []
+
+# The first custom section sits beside Service on wide screens; later sections follow below.
+# An item may be plain text or a detailed record; add a title when it needs a heading.
+sections:
+  - title: Workshops, Schools & Conferences
+    icon: i-mdi:school
+    items:
+      - title: Complexity, Optimisation, Learning and Dynamics (COLD) 2026 Winter School
+        subtitle: Centre for Complex Systems and Dynamics, IIT Madras, Chennai
+        date: 10 - 15 Dec 2026
+        description: Selected through an application process as one of 40 participants in the six-day school.
+        highlights:
+          - Lectures on nonlinear dynamics, machine learning theory, statistical mechanics, and optimisation.
+          - "Group project: Early warning of flutter using data-driven techniques."
+  - title: Volunteering
+    icon: i-mdi:hand-heart-outline
+    items:
+      - title: Gravity Spy Project (LIGO Scientific Collaboration)
+        date: Dec 2024 - Mar 2025

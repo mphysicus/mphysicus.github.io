@@ -1,0 +1,54 @@
+/*
+ * Figures inside project pages and posts.
+ * Load it from a Markdown file, right after the frontmatter, together with figures.js:
+ *   <link rel="stylesheet" href="/figures.css">
+ *   <script src="/figures.js" defer data-astro-rerun></script>
+ */
+
+/* Keep every figure inside the text column, with its caption right below it. */
+.prose figure img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+	cursor: zoom-in;
+}
+
+/*
+ * Figures side by side: wrap them in <div class="figure-row"> ... </div>.
+ * They stack on narrow screens such as phones.
+ */
+.prose .figure-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1rem;
+	align-items: start;
+	margin: 2em 0;
+}
+
+.prose .figure-row > figure {
+	margin: 0;
+}
+
+/* Click an image to enlarge it; click anywhere or press Esc to close. */
+.figure-lightbox {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	align-items: center;
+	justify-content: center;
+	background: rgb(0 0 0 / 0.85);
+	cursor: zoom-out;
+}
+
+.figure-lightbox.is-open {
+	display: flex;
+}
+
+.figure-lightbox img {
+	max-width: 90vw;
+	max-height: 90vh;
+	border-radius: 0.5rem;
+	box-shadow: 0 0 2rem rgb(0 0 0 / 0.6);
+}

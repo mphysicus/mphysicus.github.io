@@ -1,0 +1,115 @@
+---
+/**
+ * Site search, powered by Pagefind (https://pagefind.app).
+ * This page is an addition to the theme, not part of it.
+ *
+ * The search index is created after the build by the deploy workflow
+ * (.github/workflows/deploy.yml; settings in pagefind.yml), so results only
+ * appear on the published site, or locally after:
+ *   pnpm build && npx pagefind@1.6.0 && pnpm preview
+ */
+import Layout from "../layouts/Layout.astro";
+
+const title = "Search";
+const description = "Search the About page, research projects, and blog posts.";
+---
+
+<Layout title={title} description={description}>
+  <div class="page-stack">
+    <header class="page-header">
+      <h1 class="page-title">{title}</h1>
+      <p class="page-description">{description}</p>
+    </header>
+    <div id="site-search" class="site-search">
+      <p class="body-copy" data-search-status>Loading search…</p>
+    </div>
+    <noscript>
+      <p class="body-copy">Search needs JavaScript to be turned on.</p>
+    </noscript>
+  </div>
+</Layout>
+
+<script>
+  // Pagefind's ready-made search box, loaded from the index the deploy workflow builds.
+  // The theme switches pages without a full reload, so set it up on every visit to
+  // this page ("astro:page-load" also fires on the first, full load).
+  type PagefindUIConstructor = new (options: Record<string, unknown>) => unknown;
+
+  const CSS_URL = "/pagefind/pagefind-ui.css";
+  const JS_URL = "/pagefind/pagefind-ui.js";
+
+  function getPagefindUI(): PagefindUIConstructor | undefined {
+    return (window as unknown as { PagefindUI?: PagefindUIConstructor }).PagefindUI;
+  }
+
+  function loadPagefindUI(): Promise<PagefindUIConstructor> {
+    // The page switch removes stylesheets this page added, so add it again when missing.
+    if (!document.querySelector(`link[href="${CSS_URL}"]`)) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = CSS_URL;
+      document.head.append(css);
+    }
+    const loaded = getPagefindUI();
+    if (loaded) return Promise.resolve(loaded);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = JS_URL;
+      script.onload = () => {
+        const ui = getPagefindUI();
+        if (ui) resolve(ui);
+        else reject(new Error("Pagefind UI did not load"));
+      };
+      script.onerror = () => {
+        script.remove();
+        reject(new Error("No search index found"));
+      };
+      document.head.append(script);
+    });
+  }
+
+  document.addEventListener("astro:page-load", async () => {
+    const container = document.getElementById("site-search");
+    if (!container) return;
+    try {
+      const PagefindUI = await loadPagefindUI();
+      container.replaceChildren();
+      new PagefindUI({ element: "#site-search", showSubResults: true });
+      container.querySelector<HTMLInputElement>("input")?.focus();
+    } catch {
+      const status = container.querySelector("[data-search-status]");
+      if (status) {
+        status.textContent =
+          "Search isn't available in this preview. It works on the published site; " +
+          "to try it locally, run: pnpm build && npx pagefind@1.6.0 && pnpm preview";
+      }
+    }
+  });
+</script>
+
+<style>
+  /* Match Pagefind's search box to the site's colours (light and dark mode). */
+  .site-search {
+    min-height: 12rem;
+  }
+
+  .site-search :global(.pagefind-ui) {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: #2f5363; /* accent-700 */
+    --pagefind-ui-text: #222321; /* ink-900 */
+    --pagefind-ui-background: #fbfaf6; /* paper-50 */
+    --pagefind-ui-border: #ddd2c2; /* paper-300 */
+    --pagefind-ui-tag: #f5f1e8; /* paper-100 */
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0.75rem;
+    --pagefind-ui-font: inherit;
+  }
+
+  :global(html.dark) .site-search :global(.pagefind-ui) {
+    --pagefind-ui-primary: #96bdc9; /* accent-300 */
+    --pagefind-ui-text: #f5f1e8; /* paper-100 */
+    --pagefind-ui-background: #222321; /* ink-900 */
+    --pagefind-ui-border: #45433f; /* ink-700 */
+    --pagefind-ui-tag: #302f2c; /* ink-800 */
+  }
+</style>

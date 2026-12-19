@@ -1,0 +1,9 @@
+site: dist
+
+glob: "{about/index.html,projects/*/**/index.html,posts/*/**/index.html}"
+
+root_selector: "main"
+
+exclude_selectors:
+  - "nav"
+  - "article > header > a.action-link"
