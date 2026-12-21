@@ -103,6 +103,7 @@ export const siteConfig = defineSiteConfig({
 		{ href: "/about", label: "About" },
 		{ href: "/projects", label: "Projects" },
 		{ href: "/posts", label: "Blog" },
+		{ href: "/workbench", label: "Workbench" }, // src/pages/workbench/, content in src/data/workbench.yml
 		{ href: "/search", label: "Search" }, // src/pages/search.astro, an addition to the theme
 	],
 

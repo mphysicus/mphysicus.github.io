@@ -1,0 +1,74 @@
+# Content for the /workbench page (src/pages/workbench/index.astro).
+# Each section needs a title; items need a name, and may have a link and a one-line description.
+# Optional per item:
+#   notes: a list of short notes, shown in an expandable "Notes" panel on the card.
+#   page: the file name (without .md) of a detailed notes page in src/content/workbench/,
+#         linked from the card as "Read notes". See src/content/workbench/bash-scripts.md.
+# Sections with no items stay hidden. Icons use the same names as about.yml (e.g. i-mdi:flask-outline).
+# The commented-out items are suggestions: uncomment the ones you use, edit the text, and delete the rest.
+
+title: Workbench
+description: The tools, software, and setup I use day to day, for research and everything else.
+# Shown in a box at the top of the page. Delete this line to remove it.
+notice: This page is still under construction and is being updated.
+
+sections:
+  - title: Research workflow
+    icon: i-mdi:flask-outline
+    description: What I use to run experiments, write, and share my work.
+    items:
+      - name: Python + uv
+        link: https://docs.astral.sh/uv/
+        description: Fast, reproducible Python environments for every project.
+      - name: Git and GitHub
+        link: https://github.com/
+        description: Version control for my code, configs, and this website.
+      # - name: PyTorch
+      #   link: https://pytorch.org/
+      #   description: The framework most of my models are written in.
+      # - name: JupyterLab
+      #   link: https://jupyter.org/
+      #   description: Quick exploration and plots before code moves into scripts.
+      # - name: LaTeX
+      #   link: https://www.latex-project.org/
+      #   description: Theses, reports, and papers.
+      # - name: Zotero
+      #   link: https://www.zotero.org/
+      #   description: Reference management that exports straight to BibTeX.
+
+  - title: System
+    icon: i-mdi:linux
+    description: My everyday machine and how it is set up.
+    items:
+      - name: Fedora Linux
+        link: https://fedoraproject.org/
+        description: Up-to-date packages on a stable base. I moved here from Linux Mint.
+      - name: kitty
+        link: https://sw.kovidgoyal.net/kitty/
+        description: A fast, GPU-accelerated terminal emulator that is easy to configure.
+      - name: fish
+        link: https://fishshell.com/
+        description: A shell with sensible defaults and good autosuggestions out of the box.
+      - name: Zed
+        link: https://zed.dev/
+        description: A fast, lightweight code editor that I use for everyday coding.
+      # - name: GNOME
+      #   link: https://www.gnome.org/
+      #   description: Fedora's default desktop, kept close to stock.
+
+  - title: Command line
+    icon: i-mdi:console
+    description: Small tools and scripts that make my workflow faster.
+    items:
+      - name: Bash scripts
+        description: Small scripts I write to automate the repetitive parts of my workflow.
+        page: bash-scripts
+      # - name: ripgrep
+      #   link: https://github.com/BurntSushi/ripgrep
+      #   description: Searches a whole codebase in a fraction of a second.
+      # - name: btop
+      #   link: https://github.com/aristocratos/btop
+      #   description: Watching CPU, GPU, and memory while training runs.
+      # - name: fzf
+      #   link: https://github.com/junegunn/fzf
+      #   description: Fuzzy search for files and shell history.

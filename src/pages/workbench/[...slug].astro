@@ -1,0 +1,41 @@
+---
+// Site addition: a detailed notes page for an item on /workbench.
+// Write these in src/content/workbench/<name>.md.
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import DetailShell from "../../components/DetailShell.astro";
+import Layout from "../../layouts/Layout.astro";
+import { formatDate } from "../../lib/date";
+import siteConfig from "../../side.config";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("workbench", ({ data }) => !data.draft);
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props as { note: CollectionEntry<"workbench"> };
+const { Content } = await render(note);
+const { data } = note;
+---
+
+<Layout
+  contentSource={note.filePath}
+  title={data.title}
+  description={data.summary}
+  modifiedAt={data.updatedAt}
+>
+  <DetailShell
+    backHref="/workbench"
+    backLabel="Workbench"
+    title={data.title}
+    summary={data.summary}
+    transitionKey={`workbench-${note.id}`}
+    facts={data.updatedAt
+      ? [{ label: "Last updated", value: formatDate(data.updatedAt, siteConfig.language) }]
+      : []}
+  >
+    <Content />
+  </DetailShell>
+</Layout>

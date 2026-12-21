@@ -105,4 +105,18 @@ const teaching = defineCollection({
 			})
 });
 
-export const collections = { posts, projects, teaching };
+// Site addition: detailed notes pages for items on /workbench, shown at /workbench/<file name>.
+// An item in src/data/workbench.yml links here with `page: <file name>`.
+const workbench = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/workbench' }),
+	schema: z
+		.object({
+			title: text,
+			summary: text,
+			updatedAt: z.coerce.date().optional(),
+			draft: z.boolean().default(false)
+		})
+		.strict()
+});
+
+export const collections = { posts, projects, teaching, workbench };

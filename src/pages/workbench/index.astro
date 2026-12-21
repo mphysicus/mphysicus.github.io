@@ -1,0 +1,144 @@
+---
+// Site addition: a "workbench" page listing the tools and setup I use.
+// Edit its content in src/data/workbench.yml; detailed notes pages live in src/content/workbench/.
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import PageJumpNav from "../../components/PageJumpNav.astro";
+import workbenchRaw from "../../data/workbench.yml?raw";
+import { workbenchDataSchema } from "../../lib/workbench";
+import { createUniqueSectionId } from "../../lib/section-id";
+import { parse } from "yaml";
+
+const workbenchData = workbenchDataSchema.parse(parse(workbenchRaw) ?? {});
+const pageTitle = workbenchData.title ?? "Workbench";
+const pageDescription = workbenchData.description ?? "";
+
+// Detailed notes pages, by file name. Draft pages exist but are not linked.
+const notesPages = new Map(
+	(await getCollection("workbench")).map((entry) => [entry.id, entry]),
+);
+function notesHref(page: string | undefined, itemName: string): string | undefined {
+	if (!page) return undefined;
+	const entry = notesPages.get(page);
+	if (!entry) {
+		throw new Error(
+			`workbench.yml: "${itemName}" has page: ${page}, but src/content/workbench/${page}.md does not exist.`,
+		);
+	}
+	return entry.data.draft ? undefined : `/workbench/${entry.id}`;
+}
+
+const usedSectionIds = new Set<string>();
+const sections = (workbenchData.sections ?? [])
+	.map((section, index) => ({
+		...section,
+		items: (section.items ?? []).map((item) => ({
+			...item,
+			notesHref: notesHref(item.page, item.name),
+		})),
+		id: createUniqueSectionId(section.title, usedSectionIds, `section-${index + 1}`),
+	}))
+	.filter((section) => section.items.length > 0);
+
+const navItems = sections.map((section) => ({
+	href: `#${section.id}`,
+	label: section.title,
+}));
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <div class="page-stack">
+    <header class="page-header">
+      <h1 class="page-title">{pageTitle}</h1>
+      {pageDescription && <p class="page-description">{pageDescription}</p>}
+      {workbenchData.notice && (
+        <p
+          role="note"
+          class="flex max-w-[44rem] items-start gap-2.5 rounded-lg border border-accent-300/70 bg-accent-50/80 px-4 py-3 font-sans text-sm leading-relaxed text-accent-900 dark:border-accent-700/60 dark:bg-accent-950/40 dark:text-accent-100"
+        >
+          <span class="i-mdi:hammer-wrench mt-0.5 shrink-0 text-base text-accent-700 dark:text-accent-300" aria-hidden="true"></span>
+          <span>{workbenchData.notice}</span>
+        </p>
+      )}
+    </header>
+
+    <PageJumpNav items={navItems} />
+
+    <div class="space-y-12 sm:space-y-14">
+      {sections.map((section) => (
+        <section id={section.id} class="content-section scroll-mt-24 space-y-4">
+          <header class="space-y-1 border-b border-paper-300/90 pb-3 dark:border-ink-700">
+            <h2 class="section-heading flex items-center gap-2">
+              {section.icon && (
+                <span class={`${section.icon} text-accent-600 dark:text-accent-300`} aria-hidden="true"></span>
+              )}
+              <span>{section.title}</span>
+            </h2>
+            {section.description && (
+              <p class="body-copy text-sm text-ink-600 dark:text-paper-400">{section.description}</p>
+            )}
+          </header>
+
+          <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {section.items.map((item) => (
+              <li class="surface-card space-y-1.5 p-4 sm:p-5">
+                <h3 class="entry-title text-base sm:text-lg">
+                  {item.link ? (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      class="inline text-inherit no-underline transition-colors hover:text-accent-700 focus-visible:text-accent-700 dark:hover:text-accent-300 dark:focus-visible:text-accent-300"
+                    >
+                      <span>{item.name}</span>
+                      <span class="i-mdi:open-in-new ml-1 inline-block align-[0.05em] text-xs" aria-hidden="true"></span>
+                    </a>
+                  ) : item.name}
+                </h3>
+                {item.description && (
+                  <p class="entry-summary text-sm leading-relaxed text-ink-600 dark:text-paper-300">{item.description}</p>
+                )}
+                {item.notes && item.notes.length > 0 && (
+                  <details class="workbench-notes pt-1">
+                    <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md font-sans text-sm font-bold text-accent-700 hover:text-accent-900 focus-visible:ring-2 focus-visible:ring-accent-500 dark:text-accent-300 dark:hover:text-accent-100">
+                      Notes
+                      <span class="workbench-notes-chevron i-mdi:chevron-down text-base" aria-hidden="true"></span>
+                    </summary>
+                    <ul class="mt-1 space-y-1.5 border-l border-accent-300/60 pl-3.5 text-sm text-ink-600 dark:border-accent-700/60 dark:text-paper-300">
+                      {item.notes.map((note) => (
+                        <li class="body-copy text-sm leading-relaxed">{note}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                {item.notesHref && (
+                  <a href={item.notesHref} class="action-link w-fit px-0">
+                    Read notes
+                    <span class="i-mdi:arrow-right" aria-hidden="true"></span>
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .workbench-notes summary::-webkit-details-marker {
+    display: none;
+  }
+  .workbench-notes-chevron {
+    transition: transform 150ms ease;
+  }
+  .workbench-notes[open] .workbench-notes-chevron {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .workbench-notes-chevron {
+      transition: none;
+    }
+  }
+</style>
