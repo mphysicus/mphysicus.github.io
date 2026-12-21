@@ -1,6 +1,6 @@
 site: dist
 
-glob: "{about/index.html,projects/*/**/index.html,posts/*/**/index.html}"
+glob: "{about/index.html,projects/*/**/index.html,posts/*/**/index.html,workbench/index.html,workbench/*/**/index.html}"
 
 root_selector: "main"
 
