@@ -7,6 +7,7 @@ import PageJumpNav from "../../components/PageJumpNav.astro";
 import workbenchRaw from "../../data/workbench.yml?raw";
 import { workbenchDataSchema } from "../../lib/workbench";
 import { createUniqueSectionId } from "../../lib/section-id";
+import { inlineLinkParts } from "../../lib/inline-links";
 import { parse } from "yaml";
 
 const workbenchData = workbenchDataSchema.parse(parse(workbenchRaw) ?? {});
@@ -106,7 +107,22 @@ const navItems = sections.map((section) => ({
                     </summary>
                     <ul class="mt-1 space-y-1.5 border-l border-accent-300/60 pl-3.5 text-sm text-ink-600 dark:border-accent-700/60 dark:text-paper-300">
                       {item.notes.map((note) => (
-                        <li class="body-copy text-sm leading-relaxed">{note}</li>
+                        <li class="body-copy text-sm leading-relaxed">
+                          {inlineLinkParts(note).map((part) =>
+                            part.href ? (
+                              <a
+                                href={part.href}
+                                target={part.external ? "_blank" : undefined}
+                                rel={part.external ? "noopener noreferrer" : undefined}
+                                class="font-semibold text-accent-700 underline decoration-accent-300 underline-offset-4 transition-colors hover:text-accent-900 dark:text-accent-300 dark:decoration-accent-700 dark:hover:text-accent-100"
+                              >
+                                {part.text}
+                              </a>
+                            ) : (
+                              part.text
+                            ),
+                          )}
+                        </li>
                       ))}
                     </ul>
                   </details>

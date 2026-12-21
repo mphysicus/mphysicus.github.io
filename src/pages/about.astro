@@ -4,6 +4,7 @@ import PageJumpNav from "../components/PageJumpNav.astro";
 import aboutRaw from "../data/about.yml?raw";
 import { aboutDataSchema } from "../lib/about";
 import { createUniqueSectionId } from "../lib/section-id";
+import { inlineLinkParts } from "../lib/inline-links";
 import siteConfig from "../side.config";
 import { parse } from "yaml";
 
@@ -69,22 +70,7 @@ const aboutNavItems = [
   })),
 ];
 
-// Site addition: experience bullets in about.yml may contain Markdown-style links,
-// [label](https://...) to another website (opens in a new tab) or [label](/projects/...)
-// to a page on this site (opens in the same tab); all other text stays plain.
-const bulletLinkPattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g;
-function bulletParts(text: string): { text: string; href?: string }[] {
-  const parts: { text: string; href?: string }[] = [];
-  let last = 0;
-  for (const match of text.matchAll(bulletLinkPattern)) {
-    const start = match.index ?? 0;
-    if (start > last) parts.push({ text: text.slice(last, start) });
-    parts.push({ text: match[1], href: match[2] });
-    last = start + match[0].length;
-  }
-  if (last < text.length) parts.push({ text: text.slice(last) });
-  return parts;
-}
+// Site addition: experience bullets in about.yml may contain Markdown-style links (see lib/inline-links).
 ---
 
 <Layout
@@ -163,7 +149,7 @@ function bulletParts(text: string): { text: string; href?: string }[] {
                           <ul class="list-disc space-y-1.5 pl-4 pt-1 marker:text-accent-500 dark:marker:text-accent-400 text-sm text-ink-600 dark:text-paper-400 leading-relaxed">
                             {exp.bullets.map((bullet) => (
                               <li class="body-copy pl-0.5">
-                                {bulletParts(bullet).map((part) =>
+                                {inlineLinkParts(bullet).map((part) =>
                                   part.href ? (
                                     <a
                                       href={part.href}
