@@ -16,7 +16,7 @@ export const siteConfig = defineSiteConfig({
 		headline: " ",
 		// The line below the links; it is also the home page description in search results.
 		subheadline:
-			"Applying deep learning to problems in astronomy and astrophysics.",
+			"Interested in deep learning, and in its applications to astronomy, astrophysics, and other sciences.",
 		profileImage: "/profile.jpg",
 		profileAlt: "Portrait of Prakhar Maurya",
 	},
@@ -116,7 +116,7 @@ export const siteConfig = defineSiteConfig({
 	pageTitles: {
 		about: {
 			description:
-				"I am currently a fifth-year BS-MS (Bachelor of Science-Master of Science) student at the Indian Institute of Science Education and Research (IISER) Pune, majoring in Physics with a minor in Data Science. I am doing my MS thesis project at NCRA-TIFR with Dr. Yogesh Wadadekar (Supervisor), in collaboration with Omkar Bait. I am interested in applying Deep Learning to problems in Astronomy and Astrophysics.",
+				"I am a fifth-year BS-MS student at the Indian Institute of Science Education and Research (IISER) Pune, majoring in Physics with a minor in Data Science. I am doing my MS thesis at NCRA-TIFR, supervised by Dr. Yogesh Wadadekar, in collaboration with Omkar Bait. I am interested in deep learning, both as a field of research and in its applications to astronomy, astrophysics, and other sciences. I am currently looking for PhD positions starting in 2027.\n\nI also enjoy tinkering with my Linux system and writing bash scripts to automate my workflow.",
 		},
 		projects: {
 			title: "Research Projects",
