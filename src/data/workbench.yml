@@ -21,6 +21,9 @@ sections:
       - name: Python + uv
         link: https://docs.astral.sh/uv/
         description: Fast, reproducible Python environments for every project.
+      - name: Ruff
+        link: https://docs.astral.sh/ruff/
+        description: A very fast Python linter and formatter that keeps my code clean and consistent.
       - name: Git and GitHub
         link: https://github.com/
         description: Version control for my code, configs, and this website.
@@ -73,3 +76,22 @@ sections:
       # - name: fzf
       #   link: https://github.com/junegunn/fzf
       #   description: Fuzzy search for files and shell history.
+
+  - title: Apps
+    icon: i-mdi:apps
+    description: Everyday apps for notes, diagrams, and documents.
+    items:
+      - name: Obsidian
+        link: https://obsidian.md/
+        description: Notes kept as plain Markdown files on my own machine, linked together.
+      - name: Excalidraw
+        link: https://excalidraw.com/
+        description: Quick, hand-drawn style diagrams for sketching out ideas.
+      - name: BentoPDF
+        link: https://www.bentopdf.com/
+        description: Merging, splitting, and editing PDFs in the browser, without uploading them anywhere.
+      - name: Syncthing
+        link: https://syncthing.net/
+        description: Keeps files in sync across my devices directly, without a cloud service in between.
+        notes:
+          - There is no official Syncthing app for Android, so on my phone I use [BasicSync](https://github.com/chenxiaolong/BasicSync), available on [F-Droid](https://f-droid.org/packages/com.chiller3.basicsync/).
