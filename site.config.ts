@@ -99,11 +99,11 @@ export const siteConfig = defineSiteConfig({
 
 	// Only link the sections that have content. Add { href: "/researches", label: "Research" }
 	// once there are publications, or { href: "/teaching", label: "Teaching" } for courses.
+	// /workbench is deliberately unlinked: the page (src/pages/workbench/) is live, just not in the menu.
 	navLinks: [
 		{ href: "/about", label: "About" },
 		{ href: "/projects", label: "Projects" },
 		{ href: "/posts", label: "Blog" },
-		{ href: "/workbench", label: "Workbench" }, // src/pages/workbench/, content in src/data/workbench.yml
 		{ href: "/search", label: "Search" }, // src/pages/search.astro, an addition to the theme
 	],
 
